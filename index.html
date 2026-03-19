@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generador de Narrativas</title>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #d4d4d4;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        .container {
+            border: 2px solid #8b0000;
+            padding: 30px;
+            background: #1a1a1a;
+            box-shadow: 10px 10px 0px #444;
+            max-width: 80%;
+        }
+
+        h1 {
+            color: #ff4d4d;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+        }
+
+        /* Nuevo estilo para la caja de texto */
+        input {
+            background-color: #000;
+            color: #ff4d4d;
+            border: 1px solid #8b0000;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.2rem;
+            text-align: center;
+            width: 80%;
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0px 0px 8px #ff4d4d;
+        }
+
+        #resultado {
+            font-size: 1.3rem;
+            margin: 20px 0;
+            min-height: 80px;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        button {
+            background-color: #8b0000;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ff4d4d;
+            box-shadow: 0px 0px 15px #ff4d4d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Inspiración</h1>
+        <p>Ingresa el nombre de tu protagonista:</p>
+        
+        <input type="text" id="nombreUsuario" placeholder="Ej. Astaroth..." autocomplete="off">
+        
+        <div id="resultado">La historia está esperando...</div>
+        <button onclick="generarIdea()">REVELAR DESTINO</button>
+    </div>
+
+    <script>
+        function generarIdea() {
+            // 1. Atrapamos lo que el usuario escribió
+            let nombre = document.getElementById("nombreUsuario").value;
+            
+            // 2. Si el usuario no escribe nada, le ponemos un nombre por defecto
+            if (nombre === "") {
+                nombre = "Un alma misteriosa";
+            }
+
+            // Listas de elementos (puedes cambiarlas a tu gusto)
+            const personajes = ["un ser con alas oscuras", "una estudiante de intercambio", "un cazador de mitos", "una heredera rebelde"];
+            const lugares = ["una biblioteca abandonada", "un café bajo la lluvia", "las ruinas de una academia antigua", "un bosque neblinoso"];
+            const conflictos = ["busca un secreto prohibido", "encuentra un diario que predice el futuro", "debe ocultar su verdadera identidad", "descubre que sus recuerdos son falsos"];
+
+            // Elegimos uno al azar
+            const p = personajes[Math.floor(Math.random() * personajes.length)];
+            const l = lugares[Math.floor(Math.random() * lugares.length)];
+            const c = conflictos[Math.floor(Math.random() * conflictos.length)];
+
+            // 3. Armamos la historia combinando el input y las listas
+            let historiaFinal = `La historia sigue a <b>${nombre}</b>, ${p}. Todo comienza en ${l} cuando ${c}.`;
+
+            // Mostramos el resultado
+            document.getElementById("resultado").innerHTML = historiaFinal;
+        }
+    </script>
+
+</body>
+</html>
